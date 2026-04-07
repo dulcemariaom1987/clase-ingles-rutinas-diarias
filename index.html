@@ -1,0 +1,1661 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #0f0f1a;
+    color: #f0f0f8;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HERO HEADER */
+  .hero {
+    background: linear-gradient(135deg, #1a0533 0%, #0d1b4b 40%, #0a2a2a 100%);
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 3px solid #7c3aed;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: -80px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(124,58,237,0.3) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; right: -60px;
+    width: 250px; height: 250px;
+    background: radial-gradient(circle, rgba(6,182,212,0.25) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: linear-gradient(90deg, #7c3aed, #06b6d4);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+  }
+  .hero h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(1.6rem, 5vw, 2.8rem);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 0.5rem;
+  }
+  .hero h1 span { color: #a78bfa; }
+  .hero-sub {
+    font-size: 0.95rem;
+    color: #a0aec0;
+    margin-bottom: 1.5rem;
+  }
+  .hero-meta {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .meta-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 0.82rem;
+    color: #e2e8f0;
+  }
+  .meta-pill .icon { font-size: 1rem; }
+
+  /* NAV TABS */
+  .nav-tabs {
+    display: flex;
+    overflow-x: auto;
+    background: #16162a;
+    border-bottom: 2px solid #2d2d50;
+    padding: 0 1rem;
+    gap: 2px;
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 14px 20px;
+    background: none;
+    border: none;
+    color: #718096;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: color 0.2s, border-color 0.2s;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { color: #a78bfa; }
+  .tab-btn.active {
+    color: #a78bfa;
+    border-bottom-color: #a78bfa;
+  }
+  .tab-btn .ticon { font-size: 1rem; }
+
+  /* CONTENT */
+  .content { display: none; padding: 1.5rem; max-width: 860px; margin: 0 auto; }
+  .content.active { display: block; }
+
+  /* SECTION CARDS */
+  .section-card {
+    background: #1e1e35;
+    border: 1px solid #2d2d50;
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .section-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    border-radius: 16px 16px 0 0;
+  }
+  .card-blue::before { background: linear-gradient(90deg, #3b82f6, #06b6d4); }
+  .card-green::before { background: linear-gradient(90deg, #10b981, #84cc16); }
+  .card-purple::before { background: linear-gradient(90deg, #8b5cf6, #ec4899); }
+  .card-orange::before { background: linear-gradient(90deg, #f59e0b, #ef4444); }
+  .card-teal::before { background: linear-gradient(90deg, #06b6d4, #10b981); }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1rem;
+  }
+  .card-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .icon-blue { background: rgba(59,130,246,0.2); }
+  .icon-green { background: rgba(16,185,129,0.2); }
+  .icon-purple { background: rgba(139,92,246,0.2); }
+  .icon-orange { background: rgba(245,158,11,0.2); }
+  .icon-teal { background: rgba(6,182,212,0.2); }
+
+  .card-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #f0f0f8;
+  }
+  .card-subtitle {
+    font-size: 0.78rem;
+    color: #718096;
+    margin-top: 2px;
+  }
+  .card-time {
+    margin-left: auto;
+    background: rgba(167,139,250,0.15);
+    border: 1px solid rgba(167,139,250,0.3);
+    color: #a78bfa;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 12px;
+  }
+
+  /* LEVEL BADGE */
+  .level-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 3px 10px;
+    border-radius: 10px;
+    margin-right: 6px;
+    margin-bottom: 4px;
+  }
+  .badge-all { background: rgba(6,182,212,0.2); color: #06b6d4; border: 1px solid rgba(6,182,212,0.3); }
+  .badge-adv { background: rgba(139,92,246,0.2); color: #a78bfa; border: 1px solid rgba(139,92,246,0.3); }
+  .badge-beg { background: rgba(16,185,129,0.2); color: #10b981; border: 1px solid rgba(16,185,129,0.3); }
+
+  /* TEXT STYLES */
+  .instruction {
+    font-size: 0.88rem;
+    color: #94a3b8;
+    line-height: 1.6;
+    margin-bottom: 0.8rem;
+  }
+  .highlight-box {
+    background: rgba(167,139,250,0.08);
+    border-left: 3px solid #a78bfa;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin: 0.8rem 0;
+    font-size: 0.88rem;
+    color: #c4b5fd;
+    line-height: 1.6;
+  }
+  .eng-text {
+    background: rgba(6,182,212,0.08);
+    border: 1px solid rgba(6,182,212,0.2);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 0.9rem;
+    color: #a5f3fc;
+    line-height: 1.7;
+    margin: 0.6rem 0;
+    font-style: italic;
+  }
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 8px;
+    margin: 0.8rem 0;
+  }
+  .vocab-item {
+    background: rgba(30,30,60,0.8);
+    border: 1px solid #2d2d50;
+    border-radius: 10px;
+    padding: 8px 12px;
+  }
+  .vocab-en {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #a78bfa;
+  }
+  .vocab-es {
+    font-size: 0.78rem;
+    color: #94a3b8;
+    margin-top: 1px;
+  }
+  .vocab-ex {
+    font-size: 0.75rem;
+    color: #64748b;
+    margin-top: 3px;
+    font-style: italic;
+  }
+
+  /* AUDIO PLAYER */
+  .audio-player {
+    background: linear-gradient(135deg, #1a1040, #0d2040);
+    border: 1px solid rgba(167,139,250,0.3);
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 1rem 0;
+  }
+  .audio-title {
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #a78bfa;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .audio-script {
+    background: rgba(255,255,255,0.04);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 0.86rem;
+    color: #cbd5e1;
+    line-height: 1.75;
+    margin-bottom: 12px;
+  }
+  .audio-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .play-btn {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7c3aed, #06b6d4);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    transition: transform 0.15s, opacity 0.15s;
+    flex-shrink: 0;
+    color: white;
+  }
+  .play-btn:hover { transform: scale(1.08); opacity: 0.9; }
+  .play-btn:active { transform: scale(0.96); }
+  .audio-info { flex: 1; }
+  .audio-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #e2e8f0;
+    margin-bottom: 4px;
+  }
+  .audio-progress {
+    width: 100%;
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .audio-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #7c3aed, #06b6d4);
+    border-radius: 4px;
+    transition: width 0.3s;
+  }
+  .audio-time {
+    font-size: 0.75rem;
+    color: #718096;
+    margin-top: 3px;
+  }
+  .audio-speed {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #94a3b8;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  /* READING */
+  .reading-text {
+    background: rgba(16,16,40,0.8);
+    border: 1px solid #2d2d50;
+    border-radius: 12px;
+    padding: 1.2rem 1.4rem;
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: #e2e8f0;
+    margin: 0.8rem 0;
+  }
+  .reading-text strong { color: #a78bfa; }
+  .para-num {
+    display: inline-block;
+    width: 22px; height: 22px;
+    background: rgba(167,139,250,0.2);
+    color: #a78bfa;
+    border-radius: 50%;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-align: center;
+    line-height: 22px;
+    margin-right: 6px;
+    flex-shrink: 0;
+  }
+  .para { display: flex; align-items: flex-start; margin-bottom: 0.8rem; }
+
+  /* EXERCISES */
+  .exercise-item {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid #2d2d50;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 8px;
+  }
+  .ex-num {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #a78bfa;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .ex-question {
+    font-size: 0.88rem;
+    color: #e2e8f0;
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+  .options { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+  .option-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid #2d2d50;
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.84rem;
+    color: #cbd5e1;
+    text-align: left;
+    transition: all 0.2s;
+  }
+  .option-btn:hover { background: rgba(167,139,250,0.1); border-color: rgba(167,139,250,0.4); color: #e2e8f0; }
+  .option-btn.correct { background: rgba(16,185,129,0.15); border-color: #10b981; color: #a7f3d0; }
+  .option-btn.wrong { background: rgba(239,68,68,0.15); border-color: #ef4444; color: #fca5a5; }
+  .option-letter {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .feedback-msg {
+    font-size: 0.8rem;
+    padding: 6px 10px;
+    border-radius: 8px;
+    margin-top: 6px;
+    display: none;
+  }
+  .feedback-msg.show { display: block; }
+  .fb-correct { background: rgba(16,185,129,0.15); color: #6ee7b7; }
+  .fb-wrong { background: rgba(239,68,68,0.1); color: #fca5a5; }
+
+  /* WRITING */
+  .writing-prompt {
+    background: rgba(245,158,11,0.08);
+    border: 1px solid rgba(245,158,11,0.25);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 0.88rem;
+    color: #fcd34d;
+    margin: 0.6rem 0 0.8rem;
+    line-height: 1.6;
+  }
+  .writing-prompt .eng { color: #fde68a; font-weight: 700; }
+  textarea {
+    width: 100%;
+    min-height: 90px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid #2d2d50;
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: #e2e8f0;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    resize: vertical;
+    transition: border-color 0.2s;
+    margin-top: 6px;
+  }
+  textarea:focus { outline: none; border-color: #7c3aed; }
+  .hint-box {
+    background: rgba(6,182,212,0.08);
+    border: 1px solid rgba(6,182,212,0.2);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 0.8rem;
+    color: #67e8f9;
+    margin: 6px 0;
+    display: flex;
+    gap: 6px;
+    align-items: flex-start;
+  }
+
+  /* GRAMMAR BOX */
+  .grammar-box {
+    background: linear-gradient(135deg, rgba(139,92,246,0.1), rgba(236,72,153,0.08));
+    border: 1px solid rgba(139,92,246,0.3);
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    margin: 0.8rem 0;
+  }
+  .grammar-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #c4b5fd;
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .grammar-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    font-size: 0.82rem;
+  }
+  .grammar-col { }
+  .grammar-label {
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #64748b;
+    margin-bottom: 4px;
+  }
+  .grammar-example {
+    background: rgba(255,255,255,0.04);
+    border-radius: 6px;
+    padding: 6px 10px;
+    color: #e2e8f0;
+    font-size: 0.83rem;
+    line-height: 1.5;
+  }
+  .grammar-example em { color: #a78bfa; font-style: normal; font-weight: 700; }
+
+  /* PROGRESS BAR */
+  .progress-bar-wrap {
+    background: rgba(255,255,255,0.06);
+    border-radius: 10px;
+    height: 8px;
+    margin: 0.5rem 0 1.2rem;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #7c3aed, #06b6d4);
+    transition: width 0.5s ease;
+  }
+
+  /* TAREA */
+  .tarea-header {
+    background: linear-gradient(135deg, #1a0533, #0d2040);
+    border: 2px solid #7c3aed;
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+  .tarea-icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+  .tarea-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #a78bfa;
+    margin-bottom: 0.3rem;
+  }
+  .tarea-desc { font-size: 0.85rem; color: #718096; }
+
+  /* TIMELINE */
+  .timeline {
+    border-left: 2px solid #2d2d50;
+    padding-left: 1.5rem;
+    margin-left: 0.5rem;
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 1.2rem;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -1.75rem;
+    top: 4px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: #7c3aed;
+    border: 2px solid #0f0f1a;
+  }
+  .timeline-label {
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #7c3aed;
+    margin-bottom: 3px;
+  }
+  .timeline-text {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    line-height: 1.5;
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #2d2d50, transparent);
+    margin: 1.2rem 0;
+  }
+
+  /* ANSWER TOGGLE */
+  .answer-toggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(167,139,250,0.1);
+    border: 1px solid rgba(167,139,250,0.25);
+    color: #a78bfa;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.2s;
+  }
+  .answer-toggle:hover { background: rgba(167,139,250,0.2); }
+  .answer-content {
+    display: none;
+    background: rgba(16,185,129,0.08);
+    border: 1px solid rgba(16,185,129,0.25);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: #a7f3d0;
+    line-height: 1.6;
+  }
+  .answer-content.show { display: block; }
+
+  /* FILL BLANK */
+  .blank-input {
+    border: none;
+    border-bottom: 2px solid #7c3aed;
+    background: transparent;
+    color: #a78bfa;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    padding: 2px 4px;
+    width: 90px;
+    text-align: center;
+    outline: none;
+  }
+  .blank-input:focus { border-bottom-color: #06b6d4; }
+
+  /* CHECK BTN */
+  .check-btn {
+    background: linear-gradient(90deg, #7c3aed, #06b6d4);
+    border: none;
+    color: white;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 800;
+    padding: 8px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: opacity 0.2s, transform 0.15s;
+  }
+  .check-btn:hover { opacity: 0.9; transform: scale(1.02); }
+
+  /* SENTENCE BUILDER */
+  .word-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 8px 0;
+  }
+  .word-chip {
+    background: rgba(139,92,246,0.15);
+    border: 1px solid rgba(139,92,246,0.35);
+    color: #c4b5fd;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .word-chip:hover { background: rgba(139,92,246,0.3); }
+  .word-chip.used { opacity: 0.3; pointer-events: none; text-decoration: line-through; }
+  .sentence-build-area {
+    min-height: 40px;
+    background: rgba(255,255,255,0.03);
+    border: 1px dashed #2d2d50;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 0.88rem;
+    color: #a78bfa;
+    font-weight: 700;
+    margin: 6px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  /* SPEAKING */
+  .speaking-box {
+    background: linear-gradient(135deg, rgba(16,185,129,0.08), rgba(6,182,212,0.08));
+    border: 1px solid rgba(16,185,129,0.25);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin: 0.8rem 0;
+  }
+  .speaking-title {
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #10b981;
+    margin-bottom: 8px;
+  }
+  .speaking-item {
+    font-size: 0.88rem;
+    color: #e2e8f0;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.5;
+  }
+  .speaking-item::before {
+    content: '🗣️';
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 500px) {
+    .grammar-row { grid-template-columns: 1fr; }
+    .vocab-grid { grid-template-columns: 1fr 1fr; }
+    .hero h1 { font-size: 1.4rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🎓 Clase Online de Inglés</div>
+  <h1>Daily Life &amp; <span>Routines</span></h1>
+  <p class="hero-sub">La vida cotidiana en inglés — para papá e hijo/a</p>
+  <div class="hero-meta">
+    <span class="meta-pill"><span class="icon">⏱️</span> 40 minutos</span>
+    <span class="meta-pill"><span class="icon">👨‍👦</span> Padre &amp; Hijo</span>
+    <span class="meta-pill"><span class="icon">🎧</span> Listening · Reading · Writing</span>
+    <span class="meta-pill"><span class="icon">🌎</span> A1 / B1</span>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="nav-tabs">
+  <button class="tab-btn active" onclick="showTab('intro')" id="tab-intro">
+    <span class="ticon">🗺️</span> Inicio
+  </button>
+  <button class="tab-btn" onclick="showTab('vocab')" id="tab-vocab">
+    <span class="ticon">📘</span> Vocabulario
+  </button>
+  <button class="tab-btn" onclick="showTab('listening')" id="tab-listening">
+    <span class="ticon">🎧</span> Listening
+  </button>
+  <button class="tab-btn" onclick="showTab('reading')" id="tab-reading">
+    <span class="ticon">📖</span> Reading
+  </button>
+  <button class="tab-btn" onclick="showTab('writing')" id="tab-writing">
+    <span class="ticon">✏️</span> Writing
+  </button>
+  <button class="tab-btn" onclick="showTab('tarea')" id="tab-tarea">
+    <span class="ticon">🏠</span> Tarea
+  </button>
+</div>
+
+<!-- ==================== INTRO ==================== -->
+<div class="content active" id="content-intro">
+
+  <div class="section-card card-purple">
+    <div class="card-header">
+      <div class="card-icon icon-purple">🗺️</div>
+      <div>
+        <div class="card-title">Bienvenidos a la clase</div>
+        <div class="card-subtitle">¡Hoy aprenderemos sobre la vida cotidiana en inglés!</div>
+      </div>
+    </div>
+    <p class="instruction">Esta clase está diseñada especialmente para los dos. Verán los niveles marcados con colores:</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:0.6rem 0;">
+      <span class="level-badge badge-all">🟦 Para todos</span>
+      <span class="level-badge badge-beg">🟢 Papá (principiante)</span>
+      <span class="level-badge badge-adv">🟣 Avanzado (hijo/a)</span>
+    </div>
+    <p class="instruction" style="margin-top:0.6rem;">El objetivo hoy es hablar sobre <strong style="color:#a78bfa">la rutina diaria, el hogar y las actividades del día a día</strong> — un tema que ambos conocen bien ¡así que es el perfecto para aprender juntos!</p>
+  </div>
+
+  <div class="section-card card-blue">
+    <div class="card-header">
+      <div class="card-icon icon-blue">📋</div>
+      <div>
+        <div class="card-title">Plan de la clase</div>
+        <div class="card-subtitle">40 minutos bien aprovechados</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-label">0–7 min</div>
+        <div class="timeline-text"><strong style="color:#e2e8f0">📘 Vocabulario</strong> — Palabras clave sobre la rutina diaria y el hogar</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-label">7–17 min</div>
+        <div class="timeline-text"><strong style="color:#e2e8f0">🎧 Listening</strong> — Escucharemos una conversación entre dos personas</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-label">17–27 min</div>
+        <div class="timeline-text"><strong style="color:#e2e8f0">📖 Reading</strong> — Leeremos un texto corto e interesante</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-label">27–37 min</div>
+        <div class="timeline-text"><strong style="color:#e2e8f0">✏️ Writing</strong> — Practicaremos escribir oraciones en inglés</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-label">37–40 min</div>
+        <div class="timeline-text"><strong style="color:#e2e8f0">🏠 Tarea</strong> — Revisamos qué practicar en casa</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card card-green">
+    <div class="card-header">
+      <div class="card-icon icon-green">💡</div>
+      <div>
+        <div class="card-title">Tip antes de comenzar</div>
+      </div>
+    </div>
+    <p class="instruction">No tengan miedo de equivocarse. En el inglés, los errores son parte del aprendizaje. ¡Lo importante es intentarlo!</p>
+    <div class="highlight-box">🎯 Recuerden: las instrucciones están en <strong>español</strong> para que todos entiendan. El inglés aparece cuando es el contenido de práctica.</div>
+    <button class="check-btn" onclick="showTab('vocab')">Comenzar la clase →</button>
+  </div>
+
+</div>
+
+<!-- ==================== VOCAB ==================== -->
+<div class="content" id="content-vocab">
+
+  <div class="section-card card-blue">
+    <div class="card-header">
+      <div class="card-icon icon-blue">📘</div>
+      <div>
+        <div class="card-title">Vocabulario esencial</div>
+        <div class="card-subtitle">Rutina diaria y actividades del hogar</div>
+      </div>
+      <span class="card-time">⏱ 7 min</span>
+    </div>
+
+    <span class="level-badge badge-all">🟦 Para todos</span>
+    <p class="instruction" style="margin-top:0.5rem;">Lean juntos estas palabras. Intenten pronunciarlas en voz alta. La pronunciación aproximada está entre corchetes.</p>
+
+    <div class="vocab-grid">
+      <div class="vocab-item">
+        <div class="vocab-en">wake up <span style="color:#64748b;font-size:0.7rem">[weik ap]</span></div>
+        <div class="vocab-es">despertarse</div>
+        <div class="vocab-ex">"I wake up at 7."</div>
+      </div>
+      <div class="vocab-item">
+        <div class="vocab-en">get dressed <span style="color:#64748b;font-size:0.7rem">[get drest]</span></div>
+        <div class="vocab-es">vestirse</div>
+        <div class="vocab-ex">"I get dressed fast."</div>
+      </div>
+      <div class="vocab-item">
+        <div class="vocab-en">have breakfast <span style="color:#64748b;font-size:0.7rem">[hav brekfast]</span></div>
+        <div class="vocab-es">desayunar</div>
+        <div class="vocab-ex">"We have breakfast together."</div>
+      </div>
+      <div class="vocab-item">
+        <div class="vocab-en">go to work <span style="color:#64748b;font-size:0.7rem">[gou tu wörk]</span></div>
+        <div class="vocab-es">ir al trabajo</div>
+        <div class="vocab-ex">"He goes to work at 8."</div>
+      </div>
+      <div class="vocab-item">
+        <div class="vocab-en">cook dinner <span style="color:#64748b;font-size:0.7rem">[kuk diner]</span></div>
+        <div class="vocab-es">cocinar la cena</div>
+        <div class="vocab-ex">"She cooks dinner at 7."</div>
+      </div>
+      <div class="vocab-item">
+        <div class="vocab-en">do the dishes <span style="color:#64748b;font-size:0.7rem">[du de díshes]</span></div>
+        <div class="vocab-es">lavar los platos</div>
+        <div class="vocab-ex">"I do the dishes after lunch."</div>
+      </div>
+      <div class="vocab-item">
+        <div class="vocab-en">take a shower <span style="color:#64748b;font-size:0.7rem">[teik a sháuer]</span></div>
+        <div class="vocab-es">ducharse</div>
+        <div class="vocab-ex">"He takes a shower at night."</div>
+      </div>
+      <div class="vocab-item">
+        <div class="vocab-en">go to bed <span style="color:#64748b;font-size:0.7rem">[gou tu bed]</span></div>
+        <div class="vocab-es">irse a dormir</div>
+        <div class="vocab-ex">"I go to bed at 10."</div>
+      </div>
+      <div class="vocab-item">
+        <div class="vocab-en">busy <span style="color:#64748b;font-size:0.7rem">[bízi]</span></div>
+        <div class="vocab-es">ocupado/a</div>
+        <div class="vocab-ex">"I'm very busy today."</div>
+      </div>
+      <div class="vocab-item">
+        <div class="vocab-en">usually <span style="color:#64748b;font-size:0.7rem">[iúshuali]</span></div>
+        <div class="vocab-es">generalmente</div>
+        <div class="vocab-ex">"I usually eat at 1 pm."</div>
+      </div>
+      <div class="vocab-item">
+        <div class="vocab-en">routine <span style="color:#64748b;font-size:0.7rem">[rutín]</span></div>
+        <div class="vocab-es">rutina</div>
+        <div class="vocab-ex">"My routine starts early."</div>
+      </div>
+      <div class="vocab-item">
+        <div class="vocab-en">relax <span style="color:#64748b;font-size:0.7rem">[rilaks]</span></div>
+        <div class="vocab-es">relajarse</div>
+        <div class="vocab-ex">"I relax on weekends."</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card card-purple">
+    <div class="card-header">
+      <div class="card-icon icon-purple">🔤</div>
+      <div>
+        <div class="card-title">Mini práctica rápida</div>
+        <div class="card-subtitle">¿Cuál es la palabra correcta?</div>
+      </div>
+    </div>
+    <span class="level-badge badge-all">🟦 Para todos</span>
+    <p class="instruction" style="margin-top:0.5rem;">Completen las oraciones usando las palabras del vocabulario. ¡Túrnense papá e hijo/a!</p>
+
+    <div class="exercise-item">
+      <div class="ex-num">Oración 1</div>
+      <div class="ex-question">Every morning, I <input class="blank-input" id="b1" placeholder="?"> at 6:30 am.</div>
+      <div class="hint-box">💡 Pista: es la primera actividad del día... ¡la que todos preferirían no hacer!</div>
+      <button class="answer-toggle" onclick="toggleAnswer('a1')">Ver respuesta</button>
+      <div class="answer-content" id="a1"><strong>wake up</strong> — "Every morning, I <em>wake up</em> at 6:30 am."</div>
+    </div>
+
+    <div class="exercise-item">
+      <div class="ex-num">Oración 2</div>
+      <div class="ex-question">After lunch, she <input class="blank-input" id="b2" placeholder="?"> every day.</div>
+      <div class="hint-box">💡 Pista: ¡la tarea que nadie quiere hacer en la cocina después de comer!</div>
+      <button class="answer-toggle" onclick="toggleAnswer('a2')">Ver respuesta</button>
+      <div class="answer-content" id="a2"><strong>does the dishes</strong> — "After lunch, she <em>does the dishes</em> every day."</div>
+    </div>
+
+    <div class="exercise-item">
+      <div class="ex-num">Oración 3</div>
+      <div class="ex-question">On Sundays, we <input class="blank-input" id="b3" placeholder="?"> and watch movies.</div>
+      <div class="hint-box">💡 Pista: ¡lo que todos queremos hacer el fin de semana!</div>
+      <button class="answer-toggle" onclick="toggleAnswer('a3')">Ver respuesta</button>
+      <div class="answer-content" id="a3"><strong>relax</strong> — "On Sundays, we <em>relax</em> and watch movies."</div>
+    </div>
+  </div>
+
+  <div class="section-card card-purple" style="background:rgba(139,92,246,0.06);">
+    <div class="card-header">
+      <div class="card-icon icon-purple">🔮</div>
+      <div>
+        <div class="card-title">Gramática rápida</div>
+        <div class="card-subtitle">Present Simple — ¡la base de todo!</div>
+      </div>
+    </div>
+    <span class="level-badge badge-all">🟦 Para todos</span>
+    <span class="level-badge badge-adv">🟣 Extra para avanzado</span>
+
+    <div class="grammar-box">
+      <div class="grammar-title">⚙️ Regla básica — Present Simple</div>
+      <p class="instruction" style="font-size:0.83rem;">Usamos el Present Simple para hablar de rutinas y hábitos. Con <em>he / she / it</em>, el verbo lleva <strong style="color:#a78bfa">-s</strong> al final.</p>
+      <div class="grammar-row">
+        <div class="grammar-col">
+          <div class="grammar-label">I / You / We / They</div>
+          <div class="grammar-example"><em>wake</em> up early<br><em>cook</em> dinner<br><em>go</em> to bed late</div>
+        </div>
+        <div class="grammar-col">
+          <div class="grammar-label">He / She / It</div>
+          <div class="grammar-example"><em>wake<strong>s</strong></em> up early<br><em>cook<strong>s</strong></em> dinner<br><em>go<strong>es</strong></em> to bed late</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grammar-box" style="margin-top:0.8rem;">
+      <div class="grammar-title">📌 Palabras de frecuencia — muy útiles</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;">
+        <div style="background:rgba(255,255,255,0.05);border-radius:8px;padding:6px 12px;font-size:0.82rem;"><span style="color:#a78bfa;font-weight:700">always</span> <span style="color:#64748b">— siempre</span></div>
+        <div style="background:rgba(255,255,255,0.05);border-radius:8px;padding:6px 12px;font-size:0.82rem;"><span style="color:#a78bfa;font-weight:700">usually</span> <span style="color:#64748b">— generalmente</span></div>
+        <div style="background:rgba(255,255,255,0.05);border-radius:8px;padding:6px 12px;font-size:0.82rem;"><span style="color:#a78bfa;font-weight:700">sometimes</span> <span style="color:#64748b">— a veces</span></div>
+        <div style="background:rgba(255,255,255,0.05);border-radius:8px;padding:6px 12px;font-size:0.82rem;"><span style="color:#a78bfa;font-weight:700">never</span> <span style="color:#64748b">— nunca</span></div>
+      </div>
+      <p class="instruction" style="margin-top:0.6rem;font-size:0.82rem;">Ejemplo avanzado: <span class="eng-text" style="display:inline;font-size:0.82rem;">"She <strong>always</strong> wakes up early, but she <strong>sometimes</strong> skips breakfast."</span></p>
+    </div>
+  </div>
+
+  <div style="display:flex;justify-content:flex-end;">
+    <button class="check-btn" onclick="showTab('listening')">Ir a Listening 🎧</button>
+  </div>
+
+</div>
+
+<!-- ==================== LISTENING ==================== -->
+<div class="content" id="content-listening">
+
+  <div class="section-card card-orange">
+    <div class="card-header">
+      <div class="card-icon icon-orange">🎧</div>
+      <div>
+        <div class="card-title">Listening — "A Busy Morning"</div>
+        <div class="card-subtitle">Una mañana ocupada</div>
+      </div>
+      <span class="card-time">⏱ 10 min</span>
+    </div>
+
+    <span class="level-badge badge-all">🟦 Para todos</span>
+    <div class="instruction">Vamos a escuchar una conversación entre <strong style="color:#fcd34d">Tom</strong> y <strong style="color:#fcd34d">Lisa</strong>, dos amigos que hablan sobre su rutina de la mañana. Primero, escuchen sin leer el texto. Luego pueden leerlo mientras escuchan.</div>
+
+    <div class="audio-player" id="ap1">
+      <div class="audio-title">🎙️ Audio — "A Busy Morning"</div>
+      <div class="audio-script" id="script1" style="display:none;">
+        <strong style="color:#a78bfa">Tom:</strong> Good morning, Lisa! You look tired.<br>
+        <strong style="color:#06b6d4">Lisa:</strong> I am! I wake up at five-thirty every day.<br>
+        <strong style="color:#a78bfa">Tom:</strong> Five-thirty? That's very early! What do you do first?<br>
+        <strong style="color:#06b6d4">Lisa:</strong> I take a shower and get dressed. Then I have breakfast.<br>
+        <strong style="color:#a78bfa">Tom:</strong> What do you eat for breakfast?<br>
+        <strong style="color:#06b6d4">Lisa:</strong> Usually eggs and coffee. I never skip breakfast — it's important!<br>
+        <strong style="color:#a78bfa">Tom:</strong> Do you go to work by car?<br>
+        <strong style="color:#06b6d4">Lisa:</strong> No, I take the bus. It takes about thirty minutes.<br>
+        <strong style="color:#a78bfa">Tom:</strong> That's a long commute. When do you get home?<br>
+        <strong style="color:#06b6d4">Lisa:</strong> Around six in the evening. Then I cook dinner and relax a little.<br>
+        <strong style="color:#a78bfa">Tom:</strong> Wow, you have a very busy routine!<br>
+        <strong style="color:#06b6d4">Lisa:</strong> Yes, but I like it. A good routine makes me feel organized.
+      </div>
+      <div class="audio-controls">
+        <button class="play-btn" onclick="playAudio1(this)" title="Reproducir audio">▶</button>
+        <div class="audio-info">
+          <div class="audio-label">A Busy Morning — Tom &amp; Lisa</div>
+          <div class="audio-progress"><div class="audio-bar" id="bar1"></div></div>
+          <div class="audio-time" id="time1">0:00 / 0:50</div>
+        </div>
+        <button class="audio-speed" onclick="toggleSpeed(this)">1x</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:10px;">
+        <button class="answer-toggle" onclick="toggleScript('script1', this)">📄 Ver texto del audio</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card card-orange">
+    <div class="card-header">
+      <div class="card-icon icon-orange">❓</div>
+      <div>
+        <div class="card-title">Preguntas de comprensión</div>
+        <div class="card-subtitle">¿Entendieron el audio?</div>
+      </div>
+    </div>
+
+    <span class="level-badge badge-beg">🟢 Papá — Nivel básico</span>
+    <p class="instruction" style="margin-top:0.5rem;">Elige la respuesta correcta. Si necesitas ayuda, puedes ver el texto del audio.</p>
+
+    <div class="exercise-item">
+      <div class="ex-num">Pregunta 1</div>
+      <div class="ex-question">¿A qué hora se despierta Lisa?</div>
+      <div class="options">
+        <button class="option-btn" onclick="checkOption(this,'wrong','lq1')"><span class="option-letter">A</span> At six o'clock</button>
+        <button class="option-btn" onclick="checkOption(this,'correct','lq1')"><span class="option-letter">B</span> At five-thirty</button>
+        <button class="option-btn" onclick="checkOption(this,'wrong','lq1')"><span class="option-letter">C</span> At seven</button>
+      </div>
+      <div class="feedback-msg fb-correct" id="lq1-ok">✅ ¡Correcto! Lisa dice: "I wake up at five-thirty every day."</div>
+      <div class="feedback-msg fb-wrong" id="lq1-no">❌ Vuelve a escuchar... Lisa menciona su hora de despertar al principio.</div>
+    </div>
+
+    <div class="exercise-item">
+      <div class="ex-num">Pregunta 2</div>
+      <div class="ex-question">¿Cómo va Lisa al trabajo?</div>
+      <div class="options">
+        <button class="option-btn" onclick="checkOption(this,'wrong','lq2')"><span class="option-letter">A</span> By car</button>
+        <button class="option-btn" onclick="checkOption(this,'correct','lq2')"><span class="option-letter">B</span> By bus</button>
+        <button class="option-btn" onclick="checkOption(this,'wrong','lq2')"><span class="option-letter">C</span> On foot</button>
+      </div>
+      <div class="feedback-msg fb-correct" id="lq2-ok">✅ ¡Muy bien! "I take the bus."</div>
+      <div class="feedback-msg fb-wrong" id="lq2-no">❌ Escucha de nuevo la parte donde hablan del transporte.</div>
+    </div>
+
+    <div class="divider"></div>
+    <span class="level-badge badge-adv">🟣 Avanzado — Pregunta extra</span>
+
+    <div class="exercise-item" style="margin-top:0.5rem;">
+      <div class="ex-num">Pregunta 3 — Análisis</div>
+      <div class="ex-question">¿Por qué crees que Lisa dice "A good routine makes me feel organized"? ¿Estás de acuerdo? Escribe tu respuesta abajo en inglés.</div>
+      <textarea id="lq3-ans" placeholder="Write your answer here in English... (at least 2 sentences)"></textarea>
+      <button class="answer-toggle" onclick="toggleAnswer('lq3-model')">Ver respuesta modelo</button>
+      <div class="answer-content" id="lq3-model">
+        Respuesta posible: <em>"I think Lisa likes her routine because it helps her stay productive. I agree — when I have a plan for the day, I feel less stressed and more in control."</em>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;justify-content:flex-end;">
+    <button class="check-btn" onclick="showTab('reading')">Ir a Reading 📖</button>
+  </div>
+
+</div>
+
+<!-- ==================== READING ==================== -->
+<div class="content" id="content-reading">
+
+  <div class="section-card card-green">
+    <div class="card-header">
+      <div class="card-icon icon-green">📖</div>
+      <div>
+        <div class="card-title">Reading — "The Perfect Morning"</div>
+        <div class="card-subtitle">Una mañana perfecta</div>
+      </div>
+      <span class="card-time">⏱ 10 min</span>
+    </div>
+
+    <span class="level-badge badge-all">🟦 Para todos</span>
+    <p class="instruction">Lean el texto en voz alta, turnándose por párrafo. Intenten leer con fluidez, sin traducir cada palabra.</p>
+
+    <div class="reading-text">
+      <div class="para"><span class="para-num">1</span><span>My name is <strong>Carlos</strong>, and I have a very specific morning routine. Every day, I wake up at <strong>6:00 am</strong>, even on weekends. I believe that a good morning routine helps you have a productive day.</span></div>
+
+      <div class="para"><span class="para-num">2</span><span>The first thing I do is drink a big glass of <strong>water</strong>. Then I take a shower. The cold water wakes me up completely! After that, I get dressed and go to the kitchen.</span></div>
+
+      <div class="para"><span class="para-num">3</span><span>Breakfast is my favorite meal of the day. I <strong>usually eat</strong> toast with avocado and a cup of black coffee. Sometimes I also eat a banana. I never skip breakfast — it gives me energy for the whole morning.</span></div>
+
+      <div class="para"><span class="para-num">4</span><span>Before I leave the house, I <strong>check my schedule</strong> for the day. I look at my calendar and make a short list of three things I need to do. This helps me stay focused and not forget important tasks.</span></div>
+
+      <div class="para"><span class="para-num">5</span><span>I know some people prefer to sleep late and start their day slowly. That's okay too! But for me, <strong>waking up early</strong> gives me quiet time before the world gets busy. It's my favorite time of day.</span></div>
+    </div>
+  </div>
+
+  <div class="section-card card-green">
+    <div class="card-header">
+      <div class="card-icon icon-green">❓</div>
+      <div>
+        <div class="card-title">Comprensión de lectura</div>
+      </div>
+    </div>
+
+    <span class="level-badge badge-beg">🟢 Papá — Preguntas básicas</span>
+    <p class="instruction" style="margin-top:0.5rem;">Selecciona verdadero (True) o falso (False) para cada oración.</p>
+
+    <div class="exercise-item">
+      <div class="ex-num">Enunciado 1</div>
+      <div class="ex-question">"Carlos wakes up at 7:00 am."</div>
+      <div class="options" style="flex-direction:row;">
+        <button class="option-btn" style="flex:1" onclick="checkOption(this,'wrong','r1')"><span class="option-letter">✓</span> True</button>
+        <button class="option-btn" style="flex:1" onclick="checkOption(this,'correct','r1')"><span class="option-letter">✗</span> False</button>
+      </div>
+      <div class="feedback-msg fb-correct" id="r1-ok">✅ ¡Correcto! Carlos se despierta a las 6:00 am, no a las 7:00.</div>
+      <div class="feedback-msg fb-wrong" id="r1-no">❌ Revisa el párrafo 1 — fíjate en la hora.</div>
+    </div>
+
+    <div class="exercise-item">
+      <div class="ex-num">Enunciado 2</div>
+      <div class="ex-question">"Carlos eats breakfast every morning."</div>
+      <div class="options" style="flex-direction:row;">
+        <button class="option-btn" style="flex:1" onclick="checkOption(this,'correct','r2')"><span class="option-letter">✓</span> True</button>
+        <button class="option-btn" style="flex:1" onclick="checkOption(this,'wrong','r2')"><span class="option-letter">✗</span> False</button>
+      </div>
+      <div class="feedback-msg fb-correct" id="r2-ok">✅ ¡Muy bien! Él dice "I never skip breakfast."</div>
+      <div class="feedback-msg fb-wrong" id="r2-no">❌ Busca en el párrafo 3 qué dice Carlos sobre el desayuno.</div>
+    </div>
+
+    <div class="divider"></div>
+    <span class="level-badge badge-adv">🟣 Avanzado — Preguntas de análisis</span>
+
+    <div class="exercise-item" style="margin-top:0.5rem;">
+      <div class="ex-num">Pregunta 3</div>
+      <div class="ex-question">¿Por qué Carlos hace una lista de 3 cosas antes de salir? ¿Qué nos dice esto sobre su personalidad? Responde en inglés.</div>
+      <textarea id="r3-ans" placeholder="Answer in English here..."></textarea>
+      <button class="answer-toggle" onclick="toggleAnswer('r3-model')">Ver respuesta modelo</button>
+      <div class="answer-content" id="r3-model">
+        <em>"Carlos makes a list of three things because he wants to stay organized and avoid forgetting important tasks. This shows that he is a disciplined and responsible person who values productivity."</em>
+      </div>
+    </div>
+
+    <div class="exercise-item">
+      <div class="ex-num">Pregunta 4 — Vocabulario en contexto</div>
+      <div class="ex-question">Encuentra en el texto una palabra que signifique lo mismo que cada definición:</div>
+      <div style="margin-top:8px;">
+        <p style="font-size:0.85rem;color:#94a3b8;margin-bottom:6px;">a) "Ser eficiente y hacer muchas cosas" → <input class="blank-input" id="rv1" placeholder="?"> (párr. 1)</p>
+        <p style="font-size:0.85rem;color:#94a3b8;margin-bottom:6px;">b) "Un programa o lista de actividades" → <input class="blank-input" id="rv2" placeholder="?"> (párr. 4)</p>
+        <p style="font-size:0.85rem;color:#94a3b8;">c) "Concentrado en algo" → <input class="blank-input" id="rv3" placeholder="?"> (párr. 4)</p>
+      </div>
+      <button class="answer-toggle" onclick="toggleAnswer('rv-ans')">Ver respuestas</button>
+      <div class="answer-content" id="rv-ans">a) <strong>productive</strong> &nbsp;|&nbsp; b) <strong>schedule</strong> &nbsp;|&nbsp; c) <strong>focused</strong></div>
+    </div>
+  </div>
+
+  <div style="display:flex;justify-content:flex-end;">
+    <button class="check-btn" onclick="showTab('writing')">Ir a Writing ✏️</button>
+  </div>
+
+</div>
+
+<!-- ==================== WRITING ==================== -->
+<div class="content" id="content-writing">
+
+  <div class="section-card card-purple">
+    <div class="card-header">
+      <div class="card-icon icon-purple">✏️</div>
+      <div>
+        <div class="card-title">Writing — Escribiendo en inglés</div>
+        <div class="card-subtitle">Practicamos crear oraciones y textos propios</div>
+      </div>
+      <span class="card-time">⏱ 10 min</span>
+    </div>
+
+    <span class="level-badge badge-beg">🟢 Actividad 1 — Papá (principiante)</span>
+    <p class="instruction" style="margin-top:0.5rem;">Ordena las palabras para formar oraciones correctas. Haz clic en las palabras en orden.</p>
+
+    <div class="exercise-item">
+      <div class="ex-num">Oración 1 — Ordena las palabras</div>
+      <div class="ex-question">Forma la oración: <em style="color:#fcd34d">"Me levanto temprano todos los días"</em></div>
+      <div class="word-chips" id="chips1">
+        <span class="word-chip" onclick="addWord(this,'build1')">early</span>
+        <span class="word-chip" onclick="addWord(this,'build1')">I</span>
+        <span class="word-chip" onclick="addWord(this,'build1')">every</span>
+        <span class="word-chip" onclick="addWord(this,'build1')">up</span>
+        <span class="word-chip" onclick="addWord(this,'build1')">day</span>
+        <span class="word-chip" onclick="addWord(this,'build1')">wake</span>
+      </div>
+      <p style="font-size:0.78rem;color:#64748b;margin:4px 0 2px;">Tu oración:</p>
+      <div class="sentence-build-area" id="build1" onclick="removeLastWord('build1','chips1')">
+        <span style="color:#64748b;font-size:0.8rem;" id="build1-placeholder">Haz clic en las palabras arriba para construir la oración...</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:4px;">
+        <button class="answer-toggle" onclick="resetBuilder('build1','chips1')">🔄 Reiniciar</button>
+        <button class="answer-toggle" onclick="toggleAnswer('sb1-ans')">Ver respuesta</button>
+      </div>
+      <div class="answer-content" id="sb1-ans"><strong>I wake up early every day.</strong></div>
+    </div>
+
+    <div class="exercise-item">
+      <div class="ex-num">Oración 2 — Ordena las palabras</div>
+      <div class="ex-question">Forma la oración: <em style="color:#fcd34d">"Ella generalmente cocina la cena a las seis"</em></div>
+      <div class="word-chips" id="chips2">
+        <span class="word-chip" onclick="addWord(this,'build2')">usually</span>
+        <span class="word-chip" onclick="addWord(this,'build2')">dinner</span>
+        <span class="word-chip" onclick="addWord(this,'build2')">She</span>
+        <span class="word-chip" onclick="addWord(this,'build2')">at</span>
+        <span class="word-chip" onclick="addWord(this,'build2')">cooks</span>
+        <span class="word-chip" onclick="addWord(this,'build2')">six</span>
+      </div>
+      <p style="font-size:0.78rem;color:#64748b;margin:4px 0 2px;">Tu oración:</p>
+      <div class="sentence-build-area" id="build2" onclick="removeLastWord('build2','chips2')">
+        <span style="color:#64748b;font-size:0.8rem;" id="build2-placeholder">Haz clic en las palabras arriba para construir la oración...</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:4px;">
+        <button class="answer-toggle" onclick="resetBuilder('build2','chips2')">🔄 Reiniciar</button>
+        <button class="answer-toggle" onclick="toggleAnswer('sb2-ans')">Ver respuesta</button>
+      </div>
+      <div class="answer-content" id="sb2-ans"><strong>She usually cooks dinner at six.</strong></div>
+    </div>
+
+    <div class="divider"></div>
+
+    <span class="level-badge badge-all">🟦 Actividad 2 — Para todos</span>
+    <p class="instruction" style="margin-top:0.5rem;">Traduzcan estas oraciones al inglés. Papá puede intentar con las primeras 3, el/la hijo/a con todas.</p>
+
+    <div class="exercise-item">
+      <div class="ex-num">Traducción 1 — Básica</div>
+      <div class="writing-prompt">Español: <span class="eng">"Yo me ducho por la mañana."</span></div>
+      <textarea id="tr1" placeholder="English:"></textarea>
+      <button class="answer-toggle" onclick="toggleAnswer('tr1-ans')">Ver respuesta</button>
+      <div class="answer-content" id="tr1-ans"><strong>I take a shower in the morning.</strong></div>
+    </div>
+
+    <div class="exercise-item">
+      <div class="ex-num">Traducción 2 — Básica</div>
+      <div class="writing-prompt">Español: <span class="eng">"Él nunca desayuna antes de trabajar."</span></div>
+      <textarea id="tr2" placeholder="English:"></textarea>
+      <button class="answer-toggle" onclick="toggleAnswer('tr2-ans')">Ver respuesta</button>
+      <div class="answer-content" id="tr2-ans"><strong>He never has breakfast before work.</strong></div>
+    </div>
+
+    <div class="exercise-item">
+      <div class="ex-num">Traducción 3 — Básica</div>
+      <div class="writing-prompt">Español: <span class="eng">"Nosotros lavamos los platos después de cenar."</span></div>
+      <textarea id="tr3" placeholder="English:"></textarea>
+      <button class="answer-toggle" onclick="toggleAnswer('tr3-ans')">Ver respuesta</button>
+      <div class="answer-content" id="tr3-ans"><strong>We do the dishes after dinner.</strong></div>
+    </div>
+
+    <div class="divider"></div>
+    <span class="level-badge badge-adv">🟣 Actividad 3 — Avanzado</span>
+    <p class="instruction" style="margin-top:0.5rem;">Escribe un párrafo corto (5–7 oraciones) describiendo la rutina de mañana de <strong style="color:#a78bfa">tu papá</strong>. Usa el Present Simple y al menos 3 palabras de frecuencia (always, usually, sometimes, never).</p>
+
+    <div class="exercise-item">
+      <div class="writing-prompt">📝 Describe la rutina matutina de papá en inglés. Empieza con: <span class="eng">"My dad's morning routine is..."</span></div>
+      <textarea id="adv-writing" style="min-height:140px;" placeholder="My dad's morning routine is..."></textarea>
+      <div class="hint-box">💡 Recuerda: con "he" o "she" los verbos llevan -s al final. Ejemplo: "He <strong>wake<em>s</em></strong> up at seven." / "He <strong>drink<em>s</em></strong> coffee." / "He <strong>go<em>es</em></strong> to work."</div>
+      <button class="answer-toggle" onclick="toggleAnswer('adv-model')">Ver ejemplo de párrafo modelo</button>
+      <div class="answer-content" id="adv-model">
+        <em>"My dad's morning routine is very organized. He always wakes up at six-thirty and takes a cold shower. He usually drinks black coffee and reads the news for a few minutes. Sometimes he eats toast with eggs, but he never skips his coffee! He goes to work at eight and usually arrives a little early. He is a very disciplined person."</em>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;justify-content:flex-end;">
+    <button class="check-btn" onclick="showTab('tarea')">Ver Tarea 🏠</button>
+  </div>
+
+</div>
+
+<!-- ==================== TAREA ==================== -->
+<div class="content" id="content-tarea">
+
+  <div class="tarea-header">
+    <div class="tarea-icon">🏠</div>
+    <div class="tarea-title">Tarea para casa</div>
+    <div class="tarea-desc">Practiquen juntos o por separado — ¡todo el material está aquí!</div>
+  </div>
+
+  <!-- TAREA LISTENING -->
+  <div class="section-card card-orange">
+    <div class="card-header">
+      <div class="card-icon icon-orange">🎧</div>
+      <div>
+        <div class="card-title">Tarea — Listening</div>
+        <div class="card-subtitle">"Weekend Plans" — Los planes del fin de semana</div>
+      </div>
+    </div>
+
+    <span class="level-badge badge-all">🟦 Para todos</span>
+    <p class="instruction">Escuchen la conversación, luego respondan las preguntas. Pueden escuchar las veces que necesiten.</p>
+
+    <div class="audio-player" id="ap2">
+      <div class="audio-title">🎙️ Audio — "Weekend Plans"</div>
+      <div class="audio-script" id="script2" style="display:none;">
+        <strong style="color:#a78bfa">Mark:</strong> Hey, Sarah! Do you have plans for this weekend?<br>
+        <strong style="color:#06b6d4">Sarah:</strong> Yes! On Saturday, I usually go to the market in the morning.<br>
+        <strong style="color:#a78bfa">Mark:</strong> The market? What do you buy there?<br>
+        <strong style="color:#06b6d4">Sarah:</strong> Vegetables, fruit, and sometimes flowers. I love fresh food.<br>
+        <strong style="color:#a78bfa">Mark:</strong> That sounds nice. What do you do in the afternoon?<br>
+        <strong style="color:#06b6d4">Sarah:</strong> I cook a big lunch for my family. My mom and dad always come on Saturdays.<br>
+        <strong style="color:#a78bfa">Mark:</strong> And on Sunday?<br>
+        <strong style="color:#06b6d4">Sarah:</strong> On Sunday I rest. I read a book or watch a movie. I never work on Sundays!<br>
+        <strong style="color:#a78bfa">Mark:</strong> That sounds perfect. I work every Sunday... I'm a bit jealous!<br>
+        <strong style="color:#06b6d4">Sarah:</strong> Oh, that's tough. You need to relax more, Mark!
+      </div>
+      <div class="audio-controls">
+        <button class="play-btn" onclick="playAudio2(this)" title="Reproducir audio">▶</button>
+        <div class="audio-info">
+          <div class="audio-label">Weekend Plans — Mark &amp; Sarah</div>
+          <div class="audio-progress"><div class="audio-bar" id="bar2"></div></div>
+          <div class="audio-time" id="time2">0:00 / 0:48</div>
+        </div>
+        <button class="audio-speed" onclick="toggleSpeed(this)">1x</button>
+      </div>
+      <div style="margin-top:10px;">
+        <button class="answer-toggle" onclick="toggleScript('script2', this)">📄 Ver texto del audio</button>
+      </div>
+    </div>
+
+    <div class="exercise-item" style="margin-top:0.5rem;">
+      <div class="ex-num">Pregunta 1</div>
+      <div class="ex-question">¿Qué hace Sarah el sábado por la mañana?</div>
+      <div class="options">
+        <button class="option-btn" onclick="checkOption(this,'wrong','t1')"><span class="option-letter">A</span> She cooks breakfast</button>
+        <button class="option-btn" onclick="checkOption(this,'correct','t1')"><span class="option-letter">B</span> She goes to the market</button>
+        <button class="option-btn" onclick="checkOption(this,'wrong','t1')"><span class="option-letter">C</span> She visits her friends</button>
+      </div>
+      <div class="feedback-msg fb-correct" id="t1-ok">✅ ¡Correcto! "I usually go to the market in the morning."</div>
+      <div class="feedback-msg fb-wrong" id="t1-no">❌ Escucha el comienzo del audio otra vez.</div>
+    </div>
+
+    <div class="exercise-item">
+      <div class="ex-num">Pregunta 2</div>
+      <div class="ex-question">¿Trabaja Sarah los domingos?</div>
+      <div class="options" style="flex-direction:row;">
+        <button class="option-btn" style="flex:1" onclick="checkOption(this,'wrong','t2')"><span class="option-letter">✓</span> Yes</button>
+        <button class="option-btn" style="flex:1" onclick="checkOption(this,'correct','t2')"><span class="option-letter">✗</span> No</button>
+      </div>
+      <div class="feedback-msg fb-correct" id="t2-ok">✅ Correcto. Ella dice: "I never work on Sundays!"</div>
+      <div class="feedback-msg fb-wrong" id="t2-no">❌ Escucha la parte sobre el domingo.</div>
+    </div>
+
+    <div class="exercise-item">
+      <div class="ex-num">Pregunta 3 — Avanzado</div>
+      <div class="ex-question">¿Cómo se siente Mark al final de la conversación? ¿Por qué? Responde en inglés.</div>
+      <textarea placeholder="Write your answer here..."></textarea>
+      <button class="answer-toggle" onclick="toggleAnswer('t3-model')">Ver respuesta modelo</button>
+      <div class="answer-content" id="t3-model"><em>"Mark feels a little jealous because Sarah rests on Sundays, but he has to work. He says 'I'm a bit jealous', which shows he wishes he had more free time to relax."</em></div>
+    </div>
+  </div>
+
+  <!-- TAREA READING -->
+  <div class="section-card card-green">
+    <div class="card-header">
+      <div class="card-icon icon-green">📖</div>
+      <div>
+        <div class="card-title">Tarea — Reading</div>
+        <div class="card-subtitle">"Life in the City vs. the Countryside"</div>
+      </div>
+    </div>
+
+    <span class="level-badge badge-all">🟦 Para todos</span>
+    <p class="instruction">Lean el texto en voz alta. El/la hijo/a puede leer y papá puede seguir con el dedo.</p>
+
+    <div class="reading-text">
+      <div class="para"><span class="para-num">1</span><span>Many people today choose to live in big <strong>cities</strong>. Cities offer many jobs, hospitals, and entertainment. People who live in the city usually work long hours and have busy routines. They often take the subway or bus to work every day.</span></div>
+
+      <div class="para"><span class="para-num">2</span><span>Other people prefer to live in the <strong>countryside</strong>. Life there is slower and quieter. People usually wake up early and spend time outside. They often grow their own vegetables and have animals like chickens or cows.</span></div>
+
+      <div class="para"><span class="para-num">3</span><span>The routines are very different in each place. In the city, people <strong>rarely</strong> have time to cook at home and often order food. In the countryside, families usually eat together and cook every meal from scratch.</span></div>
+
+      <div class="para"><span class="para-num">4</span><span>Both lifestyles have advantages. The city is exciting and full of opportunities. The countryside is peaceful and healthy. There is no right answer — it all depends on what kind of <strong>routine</strong> and life you prefer!</span></div>
+    </div>
+
+    <div class="exercise-item">
+      <div class="ex-num">Ejercicio 1 — True or False</div>
+      <div class="ex-question">"People in the countryside usually order food instead of cooking."</div>
+      <div class="options" style="flex-direction:row;">
+        <button class="option-btn" style="flex:1" onclick="checkOption(this,'wrong','tr1')"><span class="option-letter">✓</span> True</button>
+        <button class="option-btn" style="flex:1" onclick="checkOption(this,'correct','tr1')"><span class="option-letter">✗</span> False</button>
+      </div>
+      <div class="feedback-msg fb-correct" id="tr1-ok">✅ ¡Correcto! Son las personas de la ciudad quienes ordenan comida, no las del campo.</div>
+      <div class="feedback-msg fb-wrong" id="tr1-no">❌ Revisa el párrafo 3.</div>
+    </div>
+
+    <div class="exercise-item">
+      <div class="ex-num">Ejercicio 2 — Vocabulario</div>
+      <div class="ex-question">¿Qué significa la palabra <strong style="color:#a78bfa">"rarely"</strong> en el párrafo 3?</div>
+      <div class="options">
+        <button class="option-btn" onclick="checkOption(this,'wrong','rv2')"><span class="option-letter">A</span> Siempre</button>
+        <button class="option-btn" onclick="checkOption(this,'correct','rv2')"><span class="option-letter">B</span> Casi nunca / rara vez</button>
+        <button class="option-btn" onclick="checkOption(this,'wrong','rv2')"><span class="option-letter">C</span> A veces</button>
+      </div>
+      <div class="feedback-msg fb-correct" id="rv2-ok">✅ ¡Exacto! "Rarely" = casi nunca / rara vez.</div>
+      <div class="feedback-msg fb-wrong" id="rv2-no">❌ Piensa en el contexto: la gente de la ciudad... ¿cocina mucho o poco?</div>
+    </div>
+
+    <div class="exercise-item">
+      <div class="ex-num">Ejercicio 3 — Avanzado</div>
+      <div class="ex-question">¿Dónde preferirías vivir, en la ciudad o en el campo? Justifica tu respuesta en inglés con al menos 3 oraciones.</div>
+      <textarea style="min-height:110px;" placeholder="I prefer to live in the... because..."></textarea>
+      <button class="answer-toggle" onclick="toggleAnswer('tr3-model')">Ver respuesta modelo</button>
+      <div class="answer-content" id="tr3-model"><em>"I prefer to live in the city because I enjoy having many options for work and entertainment. City life is exciting and always changing. However, I sometimes wish I could relax in the countryside on weekends."</em></div>
+    </div>
+  </div>
+
+  <!-- TAREA WRITING -->
+  <div class="section-card card-purple">
+    <div class="card-header">
+      <div class="card-icon icon-purple">✏️</div>
+      <div>
+        <div class="card-title">Tarea — Writing</div>
+        <div class="card-subtitle">Traducción y escritura libre</div>
+      </div>
+    </div>
+
+    <span class="level-badge badge-beg">🟢 Papá — Traduce estas oraciones</span>
+    <p class="instruction" style="margin-top:0.5rem;">Traduce al inglés. Usa el vocabulario de la clase.</p>
+
+    <div class="exercise-item">
+      <div class="writing-prompt">1. <span class="eng">"Mi papá se duerme a las diez de la noche."</span></div>
+      <textarea id="hw1" placeholder="English:"></textarea>
+      <button class="answer-toggle" onclick="toggleAnswer('hw1-ans')">Ver respuesta</button>
+      <div class="answer-content" id="hw1-ans"><strong>My dad goes to bed at ten o'clock at night.</strong></div>
+    </div>
+
+    <div class="exercise-item">
+      <div class="writing-prompt">2. <span class="eng">"Nosotros siempre desayunamos juntos los domingos."</span></div>
+      <textarea id="hw2" placeholder="English:"></textarea>
+      <button class="answer-toggle" onclick="toggleAnswer('hw2-ans')">Ver respuesta</button>
+      <div class="answer-content" id="hw2-ans"><strong>We always have breakfast together on Sundays.</strong></div>
+    </div>
+
+    <div class="exercise-item">
+      <div class="writing-prompt">3. <span class="eng">"Ella a veces cocina la cena y a veces piden comida."</span></div>
+      <textarea id="hw3" placeholder="English:"></textarea>
+      <button class="answer-toggle" onclick="toggleAnswer('hw3-ans')">Ver respuesta</button>
+      <div class="answer-content" id="hw3-ans"><strong>She sometimes cooks dinner and sometimes they order food.</strong></div>
+    </div>
+
+    <div class="divider"></div>
+
+    <span class="level-badge badge-adv">🟣 Avanzado — Escritura libre</span>
+    <p class="instruction" style="margin-top:0.5rem;">Escribe un párrafo de 6–8 oraciones describiendo <strong style="color:#a78bfa">tu rutina ideal de fin de semana</strong>. Usa: Present Simple, palabras de frecuencia, y al menos 5 verbos distintos del vocabulario de la clase.</p>
+
+    <div class="exercise-item">
+      <div class="writing-prompt">📝 "My ideal weekend routine..."</div>
+      <textarea style="min-height:160px;" id="hw-adv" placeholder="My ideal weekend routine starts on Saturday morning. I usually..."></textarea>
+      <button class="answer-toggle" onclick="toggleAnswer('hw-adv-model')">Ver párrafo modelo de referencia</button>
+      <div class="answer-content" id="hw-adv-model">
+        <em>"My ideal weekend routine starts on Saturday morning. I usually wake up late — around nine o'clock. I take a long shower and then have a big breakfast with eggs, fruit, and coffee. In the afternoon, I sometimes go for a walk or meet friends at a café. On Sunday, I always cook a special lunch for my family. After lunch, we do the dishes together and then relax. I never check work emails on weekends. A good weekend helps me feel ready for the week!"</em>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card card-teal">
+    <div class="card-header">
+      <div class="card-icon icon-teal">🌟</div>
+      <div>
+        <div class="card-title">¡Felicitaciones, completaron la clase!</div>
+      </div>
+    </div>
+    <p class="instruction">Hoy aprendieron vocabulario de rutina diaria, practicaron el Present Simple, y trabajaron Listening, Reading y Writing juntos. ¡Eso es un logro enorme!</p>
+    <div class="highlight-box">
+      💪 <strong>Para la próxima clase:</strong> Intenten hablar en inglés durante el desayuno o la cena, aunque sea una oración. Por ejemplo: <em>"Can you pass me the water?"</em> o <em>"I'm tired today."</em> — ¡cada pequeño paso cuenta!
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // ---- TABS ----
+  function showTab(id) {
+    document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('content-' + id).classList.add('active');
+    document.getElementById('tab-' + id).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ---- ANSWER TOGGLE ----
+  function toggleAnswer(id) {
+    const el = document.getElementById(id);
+    el.classList.toggle('show');
+  }
+
+  function toggleScript(id, btn) {
+    const el = document.getElementById(id);
+    el.style.display = el.style.display === 'none' ? 'block' : 'none';
+    btn.textContent = el.style.display === 'none' ? '📄 Ver texto del audio' : '📄 Ocultar texto';
+  }
+
+  // ---- QUIZ ----
+  function checkOption(btn, type, qid) {
+    const parent = btn.closest('.exercise-item');
+    parent.querySelectorAll('.option-btn').forEach(b => {
+      b.classList.remove('correct', 'wrong');
+      b.style.pointerEvents = 'none';
+    });
+    btn.classList.add(type);
+    const okEl = parent.querySelector('[id="' + qid + '-ok"]');
+    const noEl = parent.querySelector('[id="' + qid + '-no"]');
+    if (type === 'correct' && okEl) { okEl.classList.add('show'); }
+    if (type === 'wrong' && noEl) { noEl.classList.add('show'); }
+  }
+
+  // ---- SENTENCE BUILDER ----
+  const builderState = {};
+  function addWord(chip, buildId) {
+    if (!builderState[buildId]) builderState[buildId] = [];
+    builderState[buildId].push(chip.textContent);
+    chip.classList.add('used');
+    renderBuilder(buildId);
+  }
+  function removeLastWord(buildId, chipsId) {
+    if (!builderState[buildId] || !builderState[buildId].length) return;
+    const lastWord = builderState[buildId].pop();
+    const chips = document.getElementById(chipsId).querySelectorAll('.word-chip');
+    for (let c of chips) {
+      if (c.textContent === lastWord && c.classList.contains('used')) {
+        c.classList.remove('used');
+        break;
+      }
+    }
+    renderBuilder(buildId);
+  }
+  function renderBuilder(buildId) {
+    const el = document.getElementById(buildId);
+    const ph = document.getElementById(buildId + '-placeholder');
+    const words = builderState[buildId] || [];
+    if (ph) ph.style.display = words.length ? 'none' : 'block';
+    let existing = el.querySelectorAll('.built-word');
+    existing.forEach(e => e.remove());
+    words.forEach(w => {
+      const span = document.createElement('span');
+      span.className = 'built-word';
+      span.style.cssText = 'background:rgba(167,139,250,0.2);border-radius:6px;padding:3px 8px;font-size:0.85rem;font-weight:700;color:#a78bfa;cursor:pointer;';
+      span.textContent = w;
+      el.appendChild(span);
+    });
+  }
+  function resetBuilder(buildId, chipsId) {
+    builderState[buildId] = [];
+    document.getElementById(chipsId).querySelectorAll('.word-chip').forEach(c => c.classList.remove('used'));
+    renderBuilder(buildId);
+  }
+
+  // ---- AUDIO PLAYER (TTS using Web Speech API) ----
+  const audioTexts = {
+    1: `Tom: Good morning, Lisa! You look tired. Lisa: I am! I wake up at five-thirty every day. Tom: Five-thirty? That's very early! What do you do first? Lisa: I take a shower and get dressed. Then I have breakfast. Tom: What do you eat for breakfast? Lisa: Usually eggs and coffee. I never skip breakfast — it's important! Tom: Do you go to work by car? Lisa: No, I take the bus. It takes about thirty minutes. Tom: That's a long commute. When do you get home? Lisa: Around six in the evening. Then I cook dinner and relax a little. Tom: Wow, you have a very busy routine! Lisa: Yes, but I like it. A good routine makes me feel organized.`,
+    2: `Mark: Hey, Sarah! Do you have plans for this weekend? Sarah: Yes! On Saturday, I usually go to the market in the morning. Mark: The market? What do you buy there? Sarah: Vegetables, fruit, and sometimes flowers. I love fresh food. Mark: That sounds nice. What do you do in the afternoon? Sarah: I cook a big lunch for my family. My mom and dad always come on Saturdays. Mark: And on Sunday? Sarah: On Sunday I rest. I read a book or watch a movie. I never work on Sundays! Mark: That sounds perfect. I work every Sunday... I'm a bit jealous! Sarah: Oh, that's tough. You need to relax more, Mark!`
+  };
+
+  let currentUtterance = null;
+  let currentBar = null;
+  let currentTime = null;
+  let currentBtn = null;
+  let isSpeaking = false;
+
+  function stopAudio() {
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    if (currentBar) currentBar.style.width = '0%';
+    if (currentTime) currentTime.textContent = '0:00';
+    if (currentBtn) currentBtn.textContent = '▶';
+    isSpeaking = false;
+  }
+
+  function playAudioN(n, btn) {
+    if (isSpeaking) { stopAudio(); return; }
+    if (!window.speechSynthesis) {
+      alert('Tu navegador no soporta síntesis de voz. Por favor usa Chrome o Edge.');
+      return;
+    }
+    stopAudio();
+    currentBtn = btn;
+    currentBar = document.getElementById('bar' + n);
+    currentTime = document.getElementById('time' + n);
+    btn.textContent = '⏸';
+    isSpeaking = true;
+    const utt = new SpeechSynthesisUtterance(audioTexts[n]);
+    utt.lang = 'en-US';
+    utt.rate = btn.closest('.audio-player').querySelector('.audio-speed').dataset.speed || 0.85;
+    utt.pitch = 1;
+    let startTime = Date.now();
+    const dur = n === 1 ? 50 : 48;
+    const interval = setInterval(() => {
+      if (!isSpeaking) { clearInterval(interval); return; }
+      const elapsed = (Date.now() - startTime) / 1000;
+      const pct = Math.min((elapsed / dur) * 100, 100);
+      if (currentBar) currentBar.style.width = pct + '%';
+      const s = Math.floor(elapsed);
+      if (currentTime) currentTime.textContent = Math.floor(s/60) + ':' + String(s%60).padStart(2,'0') + ' / 0:' + dur;
+    }, 300);
+    utt.onend = () => {
+      clearInterval(interval);
+      if (currentBar) currentBar.style.width = '100%';
+      if (currentTime) currentTime.textContent = '0:' + dur + ' / 0:' + dur;
+      btn.textContent = '▶';
+      isSpeaking = false;
+    };
+    utt.onerror = () => { clearInterval(interval); btn.textContent = '▶'; isSpeaking = false; };
+    currentUtterance = utt;
+    window.speechSynthesis.speak(utt);
+  }
+
+  function playAudio1(btn) { playAudioN(1, btn); }
+  function playAudio2(btn) { playAudioN(2, btn); }
+
+  function toggleSpeed(btn) {
+    const speeds = [1, 0.75, 0.6];
+    const labels = ['1x', '0.75x', '0.6x'];
+    let idx = speeds.indexOf(parseFloat(btn.dataset.speed || 1));
+    idx = (idx + 1) % speeds.length;
+    btn.dataset.speed = speeds[idx];
+    btn.textContent = labels[idx];
+  }
+</script>
+</body>
+</html>
